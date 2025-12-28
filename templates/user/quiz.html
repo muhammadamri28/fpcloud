@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Quiz{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <h2 class="mb-4 text-center">📝 Language Quiz</h2>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 id="question" class="mb-4 text-center">Loading...</h5>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary option" data-opt="a"></button>
+                    <button class="btn btn-outline-primary option" data-opt="b"></button>
+                    <button class="btn btn-outline-primary option" data-opt="c"></button>
+                    <button class="btn btn-outline-primary option" data-opt="d"></button>
+                </div>
+
+                <div id="feedback" class="mt-3 text-center fw-bold"></div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <p>Your Score: <strong id="score">{{ current_user.score }}</strong></p>
+            <button class="btn btn-success" onclick="loadQuiz()">Next Question</button>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let correctAnswer = '';
+
+function loadQuiz() {
+    fetch('/api/quiz')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('question').innerText = data.question;
+            correctAnswer = data.answer;
+
+            const buttons = document.querySelectorAll('.option');
+            buttons[0].innerText = data.options[0];
+            buttons[1].innerText = data.options[1];
+            buttons[2].innerText = data.options[2];
+            buttons[3].innerText = data.options[3];
+
+            document.getElementById('feedback').innerText = '';
+        });
+}
+
+document.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', function () {
+        let selected = this.dataset.opt;
+
+        if (selected === correctAnswer) {
+            document.getElementById('feedback').innerText = '✅ Correct!';
+            document.getElementById('feedback').className = 'text-success text-center fw-bold';
+
+            fetch('/quiz/correct', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('score').innerText = data.score;
+                });
+        } else {
+            document.getElementById('feedback').innerText = '❌ Wrong!';
+            document.getElementById('feedback').className = 'text-danger text-center fw-bold';
+        }
+    });
+});
+
+document.addEventListener('DOMContentLoaded', loadQuiz);
+</script>
+{% endblock %}

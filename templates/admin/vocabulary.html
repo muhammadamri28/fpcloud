@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Admin - Vocabulary{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📘 Manage Vocabulary</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="post" class="row g-2">
+            <div class="col-md-3">
+                <input class="form-control" name="word" placeholder="Word" required>
+            </div>
+            <div class="col-md-4">
+                <input class="form-control" name="meaning" placeholder="Meaning" required>
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" name="language" placeholder="Language" required>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-success w-100">Add</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Word</th>
+            <th>Meaning</th>
+            <th>Language</th>
+            <th width="120">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for v in data %}
+        <tr>
+            <td>{{ v.word }}</td>
+            <td>{{ v.meaning }}</td>
+            <td>{{ v.language }}</td>
+            <td>
+                <a href="/admin/vocabulary/delete/{{ v.id }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this word?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

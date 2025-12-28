@@ -1,0 +1,190 @@
+/* ================================
+   LinguaLearn Global Style
+================================ */
+
+/* Font & Base */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+.nav-link.active {
+    color: #ffc107 !important;
+}
+
+/* Card */
+.card {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.card-header {
+    background: #ffffff;
+    font-weight: 600;
+}
+
+/* Dashboard */
+.dashboard-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-soft-primary {
+    background: #e7f1ff;
+    color: #0d6efd;
+}
+
+.btn-soft-success {
+    background: #e8f9f1;
+    color: #198754;
+}
+
+.btn-soft-warning {
+    background: #fff4e5;
+    color: #fd7e14;
+}
+
+/* Vocabulary */
+.vocab-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.vocab-item:last-child {
+    border-bottom: none;
+}
+
+.vocab-word {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Flashcard */
+.flashcard {
+    min-height: 200px;
+    cursor: pointer;
+    text-align: center;
+    padding: 30px;
+}
+
+.flashcard-word {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Quiz */
+.quiz-option {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quiz-option:hover {
+    background-color: #f1f3f5;
+}
+
+.quiz-option.correct {
+    background-color: #d1e7dd;
+    border-color: #0f5132;
+    color: #0f5132;
+}
+
+.quiz-option.wrong {
+    background-color: #f8d7da;
+    border-color: #842029;
+    color: #842029;
+}
+
+/* Achievement */
+.achievement-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ffc107, #fd7e14);
+    color: #fff;
+}
+
+/* Progress */
+.progress {
+    height: 12px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* Auth */
+.auth-card {
+    max-width: 420px;
+    margin: 60px auto;
+}
+
+.auth-card h3 {
+    font-weight: 700;
+}
+
+/* Footer */
+footer {
+    margin-top: 60px;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+}
+
+.card {
+  border-radius: 14px;
+}
+
+.badge {
+  font-size: 0.85rem;
+}
+
+.btn {
+  border-radius: 10px;
+}
+
+.display-4 {
+  line-height: 1;
+}

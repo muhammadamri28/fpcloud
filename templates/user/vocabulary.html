@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Vocabulary{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📘 Vocabulary</h2>
+
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text"
+               name="q"
+               class="form-control"
+               placeholder="Search word or meaning..."
+               value="{{ keyword }}">
+    </div>
+
+    <div class="col-md-3">
+        <select name="lang" class="form-select">
+            <option value="">All Languages</option>
+            {% for l in languages %}
+            <option value="{{ l }}"
+                {% if selected_lang == l %}selected{% endif %}>
+                {{ l }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button class="btn btn-primary w-100">
+            🔍 Search
+        </button>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>No</th>
+                    <th>Word</th>
+                    <th>Meaning</th>
+                    <th>Language</th>
+                    <th>🔊</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in data %}
+                <tr>
+                    <td class="text-center">{{ loop.index }}</td>
+                    <td>{{ v.word }}</td>
+                    <td>{{ v.meaning }}</td>
+                    <td class="text-center">{{ v.language }}</td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-primary"
+                                onclick="speak('{{ v.word }}')">
+                            🔊
+                        </button>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        No data found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'en-US';
+    speechSynthesis.speak(msg);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"> Admin Dashboard</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5>Total Users</h5>
+                <h2 class="text-primary">{{ users_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5>Total Vocabulary</h5>
+                <h2 class="text-success">{{ vocab_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5>Total Quiz</h5>
+                <h2 class="text-warning">{{ quiz_count }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="mb-3">Quick Actions</h5>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="/admin/users" class="btn btn-outline-primary">
+                👤 Manage Users
+            </a>
+            <a href="/admin/vocabulary" class="btn btn-outline-success">
+                📘 Manage Vocabulary
+            </a>
+            <a href="/admin/quiz" class="btn btn-outline-warning">
+                📝 Manage Quiz
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

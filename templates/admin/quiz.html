@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Admin - Quiz{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📝 Manage Quiz</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="post" class="row g-2">
+            <div class="col-12">
+                <input class="form-control" name="question" placeholder="Question" required>
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" name="a" placeholder="Option A" required>
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" name="b" placeholder="Option B" required>
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" name="c" placeholder="Option C" required>
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" name="d" placeholder="Option D" required>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="answer" required>
+                    <option value="">Correct Answer</option>
+                    <option value="a">A</option>
+                    <option value="b">B</option>
+                    <option value="c">C</option>
+                    <option value="d">D</option>
+                </select>
+            </div>
+            <div class="col-md-9">
+                <button class="btn btn-success w-100">Add Quiz</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Question</th>
+            <th>Answer</th>
+            <th width="120">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for q in data %}
+        <tr>
+            <td>{{ q.question }}</td>
+            <td class="text-uppercase">{{ q.answer }}</td>
+            <td>
+                <a href="/admin/quiz/delete/{{ q.id }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this quiz?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

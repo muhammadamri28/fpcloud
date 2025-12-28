@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Progress{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <h2 class="mb-4 text-center">📊 Learning Progress</h2>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body text-center">
+                <h4>Your Score</h4>
+                <h1 class="text-primary">{{ current_user.score }}</h1>
+
+                {% if current_user.score >= 100 %}
+                    <span class="badge bg-success fs-6">🏆 Master Learner</span>
+                {% else %}
+                    <span class="badge bg-secondary fs-6">🎯 Beginner</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="progressChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('progressChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Start', 'Current'],
+        datasets: [{
+            label: 'Score Progress',
+            data: [0, {{ current_user.score }}],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container text-center mt-5">
+  <h3>🃏 Flashcard</h3>
+
+  <div class="card mx-auto mt-4 shadow p-4" style="max-width: 420px;">
+    <h2 id="word" class="text-primary">Loading...</h2>
+    <p id="meaning" class="fs-5 text-muted">Please wait</p>
+
+    <div class="mt-3">
+      <button class="btn btn-outline-secondary me-2" onclick="speak()">🔊 Pronounce</button>
+      <button class="btn btn-primary" onclick="loadCard()">Next Card ➡️</button>
+    </div>
+  </div>
+
+  <p class="text-muted mt-3">
+    Klik "Next Card" untuk mempelajari kosakata baru
+  </p>
+</div>
+
+<script>
+let currentWord = "";
+
+function loadCard() {
+  fetch("/api/flashcard")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("word").innerText = data.word || "No Data";
+      document.getElementById("meaning").innerText = data.meaning || "-";
+      currentWord = data.word || "";
+    })
+    .catch(() => {
+      document.getElementById("word").innerText = "Error";
+      document.getElementById("meaning").innerText = "Gagal memuat data";
+    });
+}
+
+function speak() {
+  if (!currentWord) return;
+  const msg = new SpeechSynthesisUtterance(currentWord);
+  msg.lang = "en-US";
+  window.speechSynthesis.speak(msg);
+}
+
+// auto load pertama kali
+loadCard();
+</script>
+
+{% endblock %}

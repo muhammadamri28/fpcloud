@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Edit User{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">✏️ Edit User</h2>
+
+<form method="POST" class="card shadow-sm p-4" style="max-width:500px">
+    <div class="mb-3">
+        <label>Username</label>
+        <input type="text"
+               name="username"
+               class="form-control"
+               value="{{ user.username }}"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Password (kosongkan jika tidak diubah)</label>
+        <input type="password"
+               name="password"
+               class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Score</label>
+        <input type="number"
+               name="score"
+               class="form-control"
+               value="{{ user.score }}">
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox"
+               name="is_admin"
+               class="form-check-input"
+               {% if user.is_admin %}checked{% endif %}>
+        <label class="form-check-label">Admin</label>
+    </div>
+
+    <button class="btn btn-primary">💾 Save Changes</button>
+    <a href="/admin/users" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

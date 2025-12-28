@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">
+      Welcome, {{ user.username }} 👋
+    </h3>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- LEARNING PROGRESS -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+
+          <h5 class="fw-semibold mb-3">Learning Progress</h5>
+
+          <div class="d-flex align-items-center mb-4">
+            <div class="display-4 fw-bold text-primary">
+              {{ user.score }}
+            </div>
+            <div class="ms-3 text-muted">
+              Total Score
+            </div>
+          </div>
+
+          <hr>
+
+          <h6 class="fw-semibold mb-2">Achievements</h6>
+
+          {% if achievements %}
+            <div class="d-flex flex-wrap gap-2">
+              {% for achievement in achievements %}
+                <span class="badge rounded-pill bg-success px-3 py-2">
+                  {{ achievement.title }}
+                </span>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">Belum ada achievement</p>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+
+          <h5 class="fw-semibold mb-3">👤 Profile</h5>
+
+          <p class="mb-2">
+            <strong>Username:</strong><br>
+            {{ user.username }}
+          </p>
+
+          <p class="mb-0">
+            <strong>Role:</strong><br>
+            {% if user.is_admin %}
+              <span class="badge bg-warning text-dark">Admin</span>
+            {% else %}
+              <span class="badge bg-info text-dark">User</span>
+            {% endif %}
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SHORTCUT BUTTON -->
+  <div class="card shadow-sm border-0 mt-4">
+    <div class="card-body text-center">
+
+      <h6 class="fw-semibold mb-3"> Quick Access</h6>
+
+      <div class="d-flex justify-content-center flex-wrap gap-3">
+
+        <a href="{{ url_for('vocabulary') }}" class="btn btn-outline-primary px-4">
+          📘 Vocabulary
+        </a>
+
+        <a href="{{ url_for('flashcard') }}" class="btn btn-outline-success px-4">
+          🃏 Flashcard
+        </a>
+
+        <a href="{{ url_for('quiz_page') }}" class="btn btn-outline-warning px-4">
+          📝 Quiz
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
